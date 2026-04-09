@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Shutdown — What's Next | Agentic Beaver</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Agentic Beaver Brand System */
+            --bg-primary: hsl(0, 0%, 4%);
+            --bg-secondary: hsl(0, 0%, 7%);
+            --bg-tertiary: hsl(0, 0%, 10%);
+            --accent: #F46B43;
+            --accent-secondary: #f8845f;
+            --accent-glow: rgba(244, 107, 67, 0.3);
+            --text-primary: hsl(0, 0%, 100%);
+            --text-secondary: hsl(15, 5%, 65%);
+            --text-muted: hsl(15, 5%, 55%);
+            --border: hsl(15, 8%, 22%);
+            --gradient-start: #F46B43;
+            --gradient-end: #f8a060;
+            --green: #22c55e;
+            --yellow: #eab308;
+            --blue: #3b82f6;
+            --red: #ef4444;
+
+            /* Typography */
+            --font-display: 'Instrument Serif', serif;
+            --font-body: 'Satoshi', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .slide-counter {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Slides */
+        .slide {
+            min-height: 100vh;
+            padding: 6rem 4rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            scroll-snap-align: start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.active .slide-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typography */
+        .eyebrow {
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-family: var(--font-body);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        h4 {
+            font-family: var(--font-body);
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .highlight {
+            color: var(--accent);
+        }
+
+        .highlight-red {
+            color: var(--red);
+        }
+
+        .highlight-green {
+            color: var(--green);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            align-items: center;
+        }
+
+        .hero .slide-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-body);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+            border-color: var(--text-muted);
+        }
+
+        /* Option Cards */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .option-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .option-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+        }
+
+        .option-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-card h3 {
+            margin-bottom: 0.75rem;
+        }
+
+        .option-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-tag {
+            display: inline-block;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-right: 0.5rem;
+        }
+
+        .option-tag.anthropic {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .option-tag.aws {
+            border-color: var(--yellow);
+            color: var(--yellow);
+        }
+
+        .option-tag.openai {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--red);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .alert-box h4 {
+            color: var(--red);
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-box p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .info-box h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Two Column */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Timeline */
+        .timeline {
+            margin-top: 2rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .timeline-dot.done {
+            background: var(--green);
+        }
+
+        .timeline-dot.soon {
+            background: var(--yellow);
+        }
+
+        .timeline-content h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Quote */
+        .quote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            border-left: 4px solid var(--accent);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            max-width: 700px;
+        }
+
+        /* Feature List */
+        .feature-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li::before {
+            content: '→';
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* CTA Section */
+        .cta-slide {
+            text-align: center;
+            align-items: center;
+        }
+
+        .cta-slide .slide-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Keyboard Navigation Hint */
+        .nav-hint {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .key {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.25rem 0.5rem;
+            font-family: monospace;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            z-index: 1001;
+            transition: width 0.3s ease;
+        }
+
+        /* Glow effect */
+        .glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table th {
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .comparison-table td:first-child {
+            font-weight: 500;
+        }
+
+        .comparison-table .check {
+            color: var(--green);
+        }
+
+        .comparison-table .cross {
+            color: var(--red);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 5rem 1.5rem 2rem;
+            }
+            
+            .nav {
+                padding: 1rem;
+            }
+
+            .nav-hint {
+                display: none;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progress"></div>
+
+    <nav class="nav">
+        <div class="logo">
+            <div class="logo-icon"><img src="beaver-logo.png" alt="Agentic Beaver"></div>
+            <span>Agentic Beaver</span>
+        </div>
+        <div class="slide-counter">
+            <span id="currentSlide">01</span> / <span id="totalSlides">07</span>
+        </div>
+    </nav>
+
+    <!-- Slide 1: Hero -->
+    <section class="slide hero active" id="slide-1">
+        <div class="glow" style="top: 20%; left: 10%;"></div>
+        <div class="slide-content">
+            <img src="beaver-logo.png" alt="Agentic Beaver" style="width: 100px; height: 100px; border-radius: 20px; margin-bottom: 1.5rem;">
+            <span class="eyebrow">Important Update</span>
+            <h1>Claude Code<br><span class="highlight-red">Shutdown</span></h1>
+            <p class="subtitle">Anthropic banned Claude Pro/Max subscriptions inside OpenClaw. Here's what happened and your paths forward.</p>
+            <div class="hero-cta">
+                <button class="btn btn-primary" onclick="nextSlide()">See Your Options →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 2: What Happened -->
+    <section class="slide" id="slide-2">
+        <div class="slide-content">
+            <span class="eyebrow">The Situation</span>
+            <h2>What <span class="highlight-red">happened</span></h2>
+            
+            <div class="alert-box">
+                <h4>⚠️ Anthropic Policy Change</h4>
+                <p>Anthropic has banned the use of Claude Pro and Max subscriptions inside OpenClaw and similar agent platforms.</p>
+            </div>
+
+            <div class="two-col">
+                <div>
+                    <h3>The Reason</h3>
+                    <p class="subtitle" style="max-width: none;">Agent usage isn't profitable for them at subscription pricing. When you're running Claude 24/7 through an agent framework, you consume far more tokens than a typical chat user.</p>
+                    
+                    <div class="quote">
+                        "A single policy decision made in a room you're not in can break your workflow overnight."
+                    </div>
+                </div>
+                <div>
+                    <h3>What This Means</h3>
+                    <ul class="feature-list">
+                        <li>Your Max/Pro subscription no longer works with OpenClaw</li>
+                        <li>You need to switch to an alternative access method</li>
+                        <li>We've tested multiple paths and have clear recommendations</li>
+                        <li>Most users will pay similar or less than before</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Option 1 - API Credits -->
+    <section class="slide" id="slide-3">
+        <div class="slide-content">
+            <span class="eyebrow">Stay on Anthropic</span>
+            <h2>Option 1: <span class="highlight">API Credits</span></h2>
+            <p class="subtitle">Cancel your Max subscription and switch to pay-per-use API credits directly with Anthropic.</p>
+            
+            <div class="two-col">
+                <div>
+                    <div class="option-card" style="transform: none;">
+                        <div class="option-number">1</div>
+                        <h3>Direct API Access</h3>
+                        <p>Pay only for what you use. No subscription — just add credits to your Anthropic account and connect via API key.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="option-tag anthropic">Anthropic Direct</span>
+                            <span class="option-tag">Pay-per-use</span>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>💡 Our Finding</h4>
+                        <p>The Max subscription isn't what it used to be. Most users average around <strong>~$200/month</strong> on API — and many end up paying <strong>less</strong>.</p>
+                    </div>
+                </div>
+                <div>
+                    <h3>How It Works</h3>
+                    <ul class="feature-list">
+                        <li>Go to console.anthropic.com</li>
+                        <li>Add billing / buy API credits</li>
+                        <li>Generate an API key</li>
+                        <li>Update your OpenClaw config with the new key</li>
+                        <li>Done — you're back online</li>
+                    </ul>
+
+                    <h3 style="margin-top: 2rem;">Pricing</h3>
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Model</th>
+                            <th>Input</th>
+                            <th>Output</th>
+                        </tr>
+                        <tr>
+                            <td>Sonnet 3.5</td>
+                            <td>$3/1M</td>
+                            <td>$15/1M</td>
+                        </tr>
+                        <tr>
+                            <td>Opus</td>
+                            <td>$15/1M</td>
+                            <td>$75/1M</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Option 2 - AWS/Kiro -->
+    <section class="slide" id="slide-4">
+        <div class="slide-content">
+            <span class="eyebrow">Stay on Anthropic</span>
+            <h2>Option 2: <span class="highlight">AWS via Kiro</span></h2>
+            <p class="subtitle">Access Sonnet and Opus through AWS, who are a major investor in Anthropic.</p>
+            
+            <div class="two-col">
+                <div>
+                    <div class="option-card" style="transform: none;">
+                        <div class="option-number">2</div>
+                        <h3>Kiro Dev Platform</h3>
+                        <p>AWS offers Claude access through their Kiro platform with $40 or $200/month plans. Same models, different billing path.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="option-tag aws">AWS Bedrock</span>
+                            <span class="option-tag">Subscription</span>
+                        </div>
+                    </div>
+
+                    <div class="info-box" style="border-color: var(--yellow);">
+                        <h4 style="color: var(--yellow);">⚠️ Setup Required</h4>
+                        <p>Setup isn't as straightforward. After you purchase the account, <strong>book a call with us</strong> to help you get it wired up.</p>
+                    </div>
+                </div>
+                <div>
+                    <h3>Plans Available</h3>
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Plan</th>
+                            <th>Price</th>
+                            <th>Best For</th>
+                        </tr>
+                        <tr>
+                            <td>Kiro Standard</td>
+                            <td>$40/mo</td>
+                            <td>Light usage</td>
+                        </tr>
+                        <tr>
+                            <td>Kiro Pro</td>
+                            <td>$200/mo</td>
+                            <td>Heavy usage</td>
+                        </tr>
+                    </table>
+
+                    <h3 style="margin-top: 2rem;">Pros & Cons</h3>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Same Claude models (Sonnet, Opus)</li>
+                        <li><span class="check">✓</span> Subscription-based (predictable billing)</li>
+                        <li><span class="cross">✗</span> More complex setup</li>
+                        <li><span class="cross">✗</span> Requires our help to configure</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Option 3 - Codex/OpenAI -->
+    <section class="slide" id="slide-5">
+        <div class="slide-content">
+            <span class="eyebrow">Switch Models</span>
+            <h2>Option 3: <span class="highlight">Move to Codex</span></h2>
+            <p class="subtitle">If you're open to switching models, OpenAI's Codex is a viable alternative.</p>
+            
+            <div class="two-col">
+                <div>
+                    <div class="option-card" style="transform: none;">
+                        <div class="option-number">3</div>
+                        <h3>OpenAI Codex</h3>
+                        <p>Requires meaningful changes to PERSONALITY.md to strip out OpenAI fluff and get the interaction style closer to Sonnet.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="option-tag openai">OpenAI</span>
+                            <span class="option-tag">Different Model</span>
+                        </div>
+                    </div>
+
+                    <div class="info-box" style="border-color: var(--green);">
+                        <h4 style="color: var(--green);">📄 Config Available</h4>
+                        <p>We've been working on optimized configs for Codex. We can share our current setup to help you migrate.</p>
+                    </div>
+                </div>
+                <div>
+                    <h3>What's Involved</h3>
+                    <ul class="feature-list">
+                        <li>Update your PERSONALITY.md file</li>
+                        <li>Strip OpenAI-specific language patterns</li>
+                        <li>Adjust prompting style for Codex</li>
+                        <li>Test and refine agent behavior</li>
+                    </ul>
+
+                    <h3 style="margin-top: 2rem;">Trade-offs</h3>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Different provider = different policies</li>
+                        <li><span class="check">✓</span> Competitive pricing</li>
+                        <li><span class="cross">✗</span> Different "feel" than Claude</li>
+                        <li><span class="cross">✗</span> Requires config changes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: What We're Doing -->
+    <section class="slide" id="slide-6">
+        <div class="slide-content">
+            <span class="eyebrow">Our Response</span>
+            <h2>What we're <span class="highlight">building</span></h2>
+            <p class="subtitle">This situation pushed us to accelerate several initiatives to protect your stability.</p>
+            
+            <div class="two-col">
+                <div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot done"></div>
+                            <div class="timeline-content">
+                                <h4>Bulk Access Negotiations</h4>
+                                <p>Conversations with platforms about providing frontier models (Opus, GPT, others) at reduced cost through your subscription with us.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot soon"></div>
+                            <div class="timeline-content">
+                                <h4>Model Provisioning</h4>
+                                <p>Kicking off model provisioning inside our subscriptions very soon. Next time something like this happens, you won't have to scramble.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot soon"></div>
+                            <div class="timeline-content">
+                                <h4>Secure Server Access</h4>
+                                <p>Full access to your OpenClaw servers and files — without leaving non-technical users exposed to getting hacked.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="quote">
+                        "Open-source gives us leverage, optionality, and a floor we control."
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">Why Open Source Matters</h3>
+                    <ul class="feature-list">
+                        <li>No single provider can break your workflow overnight</li>
+                        <li>You're not dependent on decisions made in rooms you're not in</li>
+                        <li>When closed-source platforms change policies, you have options</li>
+                        <li>Community-driven development and transparency</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7: Summary & Next Steps -->
+    <section class="slide cta-slide" id="slide-7">
+        <div class="glow" style="bottom: 20%; right: 10%;"></div>
+        <div class="slide-content">
+            <img src="beaver-logo.png" alt="Agentic Beaver" style="width: 80px; height: 80px; border-radius: 16px; margin-bottom: 1.5rem;">
+            <span class="eyebrow">Your Path Forward</span>
+            <h2>Pick your <span class="highlight">option</span></h2>
+            
+            <div class="options-grid" style="max-width: 1000px; margin: 2rem auto;">
+                <div class="option-card">
+                    <div class="option-number">1</div>
+                    <h3>API Credits</h3>
+                    <p>Simplest path. Pay-per-use directly with Anthropic. Most users pay ~$200/mo or less.</p>
+                    <span class="option-tag anthropic">Recommended</span>
+                </div>
+                <div class="option-card">
+                    <div class="option-number">2</div>
+                    <h3>AWS via Kiro</h3>
+                    <p>$40 or $200/mo plans. Book a call with us to help set it up.</p>
+                    <span class="option-tag aws">Setup Help Needed</span>
+                </div>
+                <div class="option-card">
+                    <div class="option-number">3</div>
+                    <h3>Move to Codex</h3>
+                    <p>Switch to OpenAI. We'll share our optimized PERSONALITY.md config.</p>
+                    <span class="option-tag openai">Different Model</span>
+                </div>
+            </div>
+
+            <p class="subtitle" style="margin: 2rem auto; text-align: center;">Questions about which path fits your setup? Reply in the community or DM us directly.</p>
+            
+            <div class="hero-cta">
+                <a href="https://www.skool.com/agenticai" target="_blank" class="btn btn-primary">Join Community →</a>
+                <a href="https://akera.club" target="_blank" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="nav-hint">
+        <span class="key">↑</span>
+        <span class="key">↓</span>
+        or scroll
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        document.getElementById('totalSlides').textContent = String(totalSlides).padStart(2, '0');
+
+        function updateSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            document.getElementById('currentSlide').textContent = String(index + 1).padStart(2, '0');
+            document.getElementById('progress').style.width = `${((index + 1) / totalSlides) * 100}%`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+                updateSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+                updateSlide(currentSlide);
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index - 1;
+            slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+            updateSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key >= '1' && e.key <= '9') {
+                const slideNum = parseInt(e.key);
+                if (slideNum <= totalSlides) {
+                    goToSlide(slideNum);
+                }
+            }
+        });
+
+        // Scroll detection
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = Array.from(slides).indexOf(entry.target);
+                    currentSlide = index;
+                    updateSlide(currentSlide);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        slides.forEach(slide => observer.observe(slide));
+
+        // Initial state
+        updateSlide(0);
+    </script>
+</body>
+</html>
